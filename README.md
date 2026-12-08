@@ -36,7 +36,7 @@ Practical Section CRN: 7204
 
 - **Queue:** two queues, one for urgent orders and one for normal orders. Urgent orders are processed first, and each queue follows FIFO.
 - **Linked List:** stores the list of services and their prices, and the garments of each order, which are used to calculate the order price.
-- **Stack:** used for the Undo option, to undo the last action.
+- **Stack:** stores the completed orders, so the last completed order is always on top (LIFO). If we undo processing an order, it is popped from the stack and returned to the waiting queue.
 - **BST:** stores all orders by order ID, so we can search, update, and delete orders, and show them in inorder and preorder.
 
 ## Menu Options
