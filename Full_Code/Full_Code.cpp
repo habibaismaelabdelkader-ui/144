@@ -37,7 +37,7 @@ struct Garment {
 struct GarmentNode {
     Garment data;
     GarmentNode* next;
-    GarmentNode(Garment g) {
+    GarmentNode(const Garment& g) {
         data = g;
         next = nullptr;
     }
@@ -84,7 +84,7 @@ public:
             return false;
         }
         ServiceNode* newNode = new ServiceNode(Service(Id, Name, Price));
-        if (ServiceHead == nullptr) {
+        if (IsEmpty()) {
             ServiceHead = newNode;
             return true;
         }
@@ -98,7 +98,7 @@ public:
         }
     }
     bool DeleteById(int TargetId) {
-        if (ServiceHead == nullptr) {
+        if (IsEmpty()) {
             return false;
         }
         if (ServiceHead->data.Id == TargetId) {
@@ -122,7 +122,7 @@ public:
     }
 
     void DisplayService() {
-        if (ServiceHead == nullptr) {
+        if (IsEmpty()) {
             cout << "No services available\n";
             return;
         }
@@ -137,7 +137,7 @@ public:
     }
 
     void SortByPrice() {
-        if (ServiceHead == nullptr) {
+        if (IsEmpty()) {
             cout << "No services available\n";
             return;
         }
